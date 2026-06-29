@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   imports = [
     # ./bitwarden
     ./chromium
@@ -23,5 +23,9 @@
     ./spicetify
     # ./ventoy
     ./vlc
+  ];
+
+  environment.systemPackages = with pkgs; [
+    krita
   ];
 }
