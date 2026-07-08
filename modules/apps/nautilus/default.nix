@@ -1,5 +1,4 @@
 {pkgs, ...}: {
-
   # programs.nautilus-open-any-terminal = {
   #   enable = true;
   #   terminal = "alacritty";
@@ -9,7 +8,14 @@
     nautilus
   ];
 
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "alacritty";
+  };
+
   services = {
+    # Nautilus previewer
+    gnome.sushi.enable = true;
     # Mount, trash, and other functionalities
     gvfs.enable = true;
   };
