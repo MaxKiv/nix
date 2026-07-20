@@ -24,7 +24,6 @@
     gdb
     cmake
     gnumake
-    python3
     nodejs
     ruby
     git-open
