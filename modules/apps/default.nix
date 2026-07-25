@@ -27,5 +27,7 @@
 
   environment.systemPackages = with pkgs; [
     krita
+    kdePackages.kleopatra
+    tor-browser
   ];
 }
