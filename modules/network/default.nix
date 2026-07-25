@@ -34,6 +34,7 @@
         "192.168.1.3" = ["terra.local"];
         "192.168.1.4" = ["rapanui.local"];
         "192.168.1.10" = ["nassie.local"];
+        "100.100.1.1" = ["nassie.ts"];
       };
 
       networkmanager = {

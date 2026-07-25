@@ -41,16 +41,11 @@
   flaresolverrHostname = "flaresolverr";
   flaresolverr_fqdn = "${flaresolverrHostname}.${domain}";
 in {
-  users.users.media = {
-    isSystemUser = true;
-    group = "data";
-  };
-
   # TV show manager
   services.sonarr = {
     enable = true;
     openFirewall = false;
-    user = "media";
+    user = "nas";
     group = "data";
     dataDir = "${dataDirSSD}/sonarr";
     settings.server = {
@@ -64,7 +59,7 @@ in {
   services.radarr = {
     enable = true;
     openFirewall = false;
-    user = "media";
+    user = "nas";
     group = "data";
     dataDir = "${dataDirSSD}/radarr";
     settings.server.port = radarrWebUIPort;
@@ -89,7 +84,7 @@ in {
   services.bazarr = {
     enable = true;
     openFirewall = false;
-    user = "media";
+    user = "nas";
     group = "data";
     listenPort = bazarrWebUIPort;
     # Note: Bazarr in NixOS 25.05 does not support custom dataDir
@@ -100,7 +95,7 @@ in {
   services.readarr = {
     enable = true;
     openFirewall = false;
-    user = "media";
+    user = "nas";
     group = "data";
     dataDir = "${dataDirSSD}/readarr";
     settings.server.port = readarrWebUIPort;
@@ -110,7 +105,7 @@ in {
   services.lidarr = {
     enable = true;
     openFirewall = false;
-    user = "media";
+    user = "nas";
     group = "data";
     dataDir = "${dataDirSSD}/lidarr";
     settings.server.port = lidarrWebUIPort;
@@ -133,6 +128,38 @@ in {
     serverConfig = {
       LegalNotice.Accepted = true;
       Preferences = {
+        Application = {
+          FileLogger = {
+            Age = 1;
+            AgeType = 1;
+            Backup = true;
+            DeleteOld = true;
+            Enabled = true;
+            MaxSizeBytes = 66560;
+            Path = "${dataDirSSD}/qbittorrent/qBittorrent/data/logs";
+          };
+        };
+        BitTorrent = {
+          Session = {
+            AddTorrentStopped = false;
+            DefaultSavePath = "/${dataDirSSD}/downloads";
+            ExcludedFileNames = "";
+            Interface = "protonvpn";
+            InterfaceName = "protonvpn";
+            MaxActiveDownloads = 2000;
+            MaxActiveTorrents = 5000;
+            MaxActiveUploads = 300;
+            Port = 10560;
+            QueueingSystemEnabled = true;
+            SSL.Port = 12528;
+            ShareLimitAction = "Stop";
+            TempPath = "${dataDirSSD}/downloads/.incomplete";
+            TempPathEnabled = true;
+          };
+        };
+        Queueing = {
+          QueueingEnabled = false;
+        };
         Downloads = {
           SavePath = "${storageDirHDD}/downloads";
           TempPath = "${dataDirSSD}/downloads/.incomplete";
@@ -143,7 +170,7 @@ in {
           CSRFProtection = false;
           HostHeaderValidation = false;
           Username = "${username}";
-          Password_PBKDF2 = "@ByteArray(tv7rYRNvB59WgQV4yX0RKg==:8nr0Jxso/K2Us/XSm8vBzQjL2Wj2Pci5jGwgAIDuP/h6ueoqPFub+CmgEYaWE25BKNRb6OPFgFeBf1YkubzDdg==)"; # pbkdf2 hash
+          Password_PBKDF2 = "@ByteArray(h2Uf2+HBB81Js1DO5/0PnA==:vobdePOZlLBXqxDMNJA64xAA9Jyznz1ueSwl1K8BUvwKOdhRfZIvkm6819qieOag5eVGBxahT0c2ZeB33Ett2Q==)"; # pbkdf2 hash -- arr
         };
       };
     };

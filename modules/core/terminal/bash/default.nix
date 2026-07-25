@@ -36,9 +36,9 @@
         "....." = "cd ../../../../";
 
         # ls
-        ls = "${pkgs.eza}/bin/eza";
-        ll = "${pkgs.eza}/bin/eza -la";
-        lr = "${pkgs.eza}/bin/eza -la -snew";
+        ls = "${pkgs.eza}/bin/eza -g";
+        ll = "${pkgs.eza}/bin/eza -lga";
+        lr = "${pkgs.eza}/bin/eza -lga -snew";
         # ls="ls --color=auto";
         # ll="ls -alF";
         # la="ls -A";

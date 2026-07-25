@@ -14,15 +14,10 @@ in {
   services.pinchflat = {
     enable = true;
     port = port;
-    user = "pinchflat";
+    user = "nas";
     group = "data";
     mediaDir = "/data/youtube";
     secretsFile = config.sops.secrets."pinchflat-env".path;
-  };
-
-  users.users.pinchflat = {
-    isSystemUser = true;
-    group = "data";
   };
 
   sops.secrets.pinchflat-env = {

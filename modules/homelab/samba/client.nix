@@ -1,7 +1,7 @@
 {...}: {
   # FSTAB entry for the nas SMB share
   fileSystems."/mnt/nas/smb" = {
-    device = "//100.91.14.3/data";
+    device = "//100.100.1.1/data";
     fsType = "cifs";
     options = [
       "guest"

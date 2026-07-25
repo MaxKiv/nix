@@ -3,7 +3,7 @@
   username,
   ...
 }: let
-  server = "100.91.14.3";
+  server = "100.100.1.1";
   dataDir = "/data";
 in {
   # Install NFS utilities

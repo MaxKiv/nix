@@ -11,11 +11,6 @@
   seerPort = 5055; # default
   seer_fqdn = "${seerHostname}.${domain}";
 in {
-  users.users.media = {
-    isSystemUser = true;
-    group = "data";
-  };
-
   # Media Request Manager. Overseerr fork for jellyfin
   services.seerr = {
     enable = true;
@@ -26,7 +21,7 @@ in {
   # Self hosted media player
   services.jellyfin = rec {
     enable = true;
-    user = "media";
+    user = "nas";
     group = "data";
     dataDir = "${dataDirSSD}/jellyfin";
     cacheDir = "${dataDir}/cache";
@@ -37,7 +32,7 @@ in {
     virtualHosts = {
       "${jellyfin_fqdn}" = {
         default = false;
-        forceSSL = true;
+        forceSSL = false;
         useACMEHost = jellyfin_fqdn;
 
         locations."/" = {
@@ -51,7 +46,7 @@ in {
 
       "${seer_fqdn}" = {
         default = false;
-        forceSSL = true;
+        forceSSL = false;
         useACMEHost = seer_fqdn;
 
         locations."/" = {
