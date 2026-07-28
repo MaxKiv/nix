@@ -22,7 +22,7 @@ in {
 
   sops.secrets.pinchflat-env = {
     inherit sopsFile;
-    owner = "pinchflat";
+    owner = "nas";
     group = "data";
     mode = "0400";
     format = "dotenv";

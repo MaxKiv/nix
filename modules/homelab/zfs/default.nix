@@ -26,7 +26,7 @@
   '';
 
   boot = {
-    zfs.extraPools = ["slow"]; # fast is imported automatically as it contains root
+    zfs.extraPools = ["fast" "slow"]; # fast is imported automatically as it contains root
     supportedFilesystems = ["zfs"];
     kernelPackages = pkgs.linuxPackages_6_18; # Latest LTS -> https://en.wikipedia.org/wiki/Linux_kernel_version_history
     zfs.package = pkgs.zfs_2_4; # Compatible with 6.18 kernel -> https://github.com/openzfs/zfs/releases
@@ -86,7 +86,7 @@
   services.smartd = {
     enable = true;
     defaults.monitored = ''
-      -a -o on -S on -n standby,q -s (S/../.././02|L/../../6/03) -W 4,35,40
+      -a -o on -S on -n standby,q -s (S/../.././02|L/../../6/03) -W 4,40,45
     '';
   };
 }

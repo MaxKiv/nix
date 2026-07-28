@@ -31,5 +31,6 @@ in {
     format = "binary";
     mode = "0400";
     owner = "root";
+    neededForUsers = true;
   };
 }

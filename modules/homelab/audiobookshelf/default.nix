@@ -16,7 +16,9 @@ in {
     openFirewall = false;
     user = "audiobook";
     group = "data";
-    dataDir = "/data/audiobooks";
+    # dataDir = "/data/audiobooks"; NOTE: Path to Audiobookshelf _config and metadata_ inside of /var/lib.
+    # This is not the dataDir you are looking for
+    # W/e lets thrash the SSD!
   };
 
   users.users.audiobook = {

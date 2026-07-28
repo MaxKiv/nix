@@ -8,7 +8,9 @@
   homeDir = "/data/nextcloud";
 in {
   sops.secrets = {
-    "nextcloud/admin" = {};
+    "nextcloud/admin" = {
+      neededForUsers = true;
+    };
   };
 
   # Note the nextcloud nixos module configures nginx vhost itself
@@ -34,7 +36,7 @@ in {
     package = pkgs.nextcloud33;
     extraAppsEnable = true;
     extraApps = {
-      inherit (config.services.nextcloud.package.packages.apps) contacts calendar tasks onlyoffice;
+      inherit (config.services.nextcloud.package.packages.apps) contacts calendar tasks; #onlyoffice;
     };
   };
 

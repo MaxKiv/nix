@@ -7,7 +7,7 @@
   hostname = "photo";
   fqdn = "${hostname}.${domain}";
   privatePort = 2282;
-  immichUser = "immich";
+  immichUser = "nas";
 in {
   services.immich = {
     enable = true;
@@ -80,7 +80,7 @@ in {
   };
 
   # Enable hardware accelerated video transcoding
-  users.users.immich.extraGroups = ["video" "render"];
+  users.users."${immichUser}".extraGroups = ["video" "render"];
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [

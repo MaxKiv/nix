@@ -127,6 +127,9 @@ in {
 
     serverConfig = {
       LegalNotice.Accepted = true;
+      Connection = {
+        Interface = "protonvpn";
+      };
       Preferences = {
         Application = {
           FileLogger = {

@@ -21,7 +21,7 @@
     ./nextcloud
     ./nfs/server.nix
     ./nginx
-    ./onlyoffice
+    # ./onlyoffice
     ./pinchflat
     ./samba/server.nix
     ./security
