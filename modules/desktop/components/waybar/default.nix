@@ -11,6 +11,7 @@
     networkmanager # The most popular way to manage wireless networks on Linux,
     networkmanagerapplet # Desktop environment-independent system tray GUI for networkmanager
     pulsemixer # CLI to control puleaudio
+    hyprshade # hyprland shader frontend, used for blue light filter
   ];
 
   home-manager.users.${username} = {

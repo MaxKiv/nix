@@ -34,6 +34,7 @@
     libinput # Handles input devices in Wayland compositors
     libinput-gestures # Gesture mapper for libinput
     tesseract # OCR engine
+    hyprshade # hyprland shader frontend, used for blue light filter
   ];
 
   programs.hyprland = {
