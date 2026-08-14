@@ -16,11 +16,13 @@ in {
     enable = true;
     port = seerPort;
     configDir = "${dataDirSSD}/jellyseerr/config";
+    openFirewall = true; # Allow LAN to see the service
   };
 
   # Self hosted media player
   services.jellyfin = rec {
     enable = true;
+    openFirewall = true; # Allow LAN to see the service
     user = "nas";
     group = "data";
     dataDir = "${dataDirSSD}/jellyfin";
@@ -32,7 +34,8 @@ in {
     virtualHosts = {
       "${jellyfin_fqdn}" = {
         default = false;
-        forceSSL = false;
+        addSSL = true;
+        # forceSSL = true;
         useACMEHost = jellyfin_fqdn;
 
         locations."/" = {
@@ -46,7 +49,8 @@ in {
 
       "${seer_fqdn}" = {
         default = false;
-        forceSSL = false;
+        addSSL = true;
+        # forceSSL = true;
         useACMEHost = seer_fqdn;
 
         locations."/" = {

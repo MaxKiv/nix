@@ -127,8 +127,30 @@ in {
 
     serverConfig = {
       LegalNotice.Accepted = true;
-      Connection = {
-        Interface = "protonvpn";
+      BitTorrent = {
+        Session = {
+          Interface = "protonvpn";
+          InterfaceName = "protonvpn";
+          AlternativeGlobalDLSpeedLimit = 0;
+          AlternativeGlobalUPSpeedLimit = 100;
+          UseAlternativeGlobalSpeedLimit = true;
+          MaxConnections = 1000;
+          MaxConnectionsPerTorrent = 200;
+          MaxUploads = 30;
+          AddTorrentStopped = false;
+          ExcludedFileNames = "";
+          Port = 10560;
+          SSL.Port = 12528;
+          ShareLimitAction = "Stop";
+          DefaultSavePath = "/${dataDirSSD}/downloads";
+          TempPath = "${dataDirSSD}/downloads/.incomplete";
+          TempPathEnabled = true;
+
+          # NOTE: These configure queueing, enabled by Queueing.QueueingEnabled
+          MaxActiveDownloads = 2000;
+          MaxActiveTorrents = 5000;
+          MaxActiveUploads = 300;
+        };
       };
       Preferences = {
         Application = {
@@ -140,24 +162,6 @@ in {
             Enabled = true;
             MaxSizeBytes = 66560;
             Path = "${dataDirSSD}/qbittorrent/qBittorrent/data/logs";
-          };
-        };
-        BitTorrent = {
-          Session = {
-            AddTorrentStopped = false;
-            DefaultSavePath = "/${dataDirSSD}/downloads";
-            ExcludedFileNames = "";
-            Interface = "protonvpn";
-            InterfaceName = "protonvpn";
-            MaxActiveDownloads = 2000;
-            MaxActiveTorrents = 5000;
-            MaxActiveUploads = 300;
-            Port = 10560;
-            QueueingSystemEnabled = true;
-            SSL.Port = 12528;
-            ShareLimitAction = "Stop";
-            TempPath = "${dataDirSSD}/downloads/.incomplete";
-            TempPathEnabled = true;
           };
         };
         Queueing = {
@@ -174,6 +178,9 @@ in {
           HostHeaderValidation = false;
           Username = "${username}";
           Password_PBKDF2 = "@ByteArray(h2Uf2+HBB81Js1DO5/0PnA==:vobdePOZlLBXqxDMNJA64xAA9Jyznz1ueSwl1K8BUvwKOdhRfZIvkm6819qieOag5eVGBxahT0c2ZeB33Ett2Q==)"; # pbkdf2 hash -- arr
+          AuthSubnetWhitelist = "100.100.1.1/24";
+          AuthSubnetWhitelistEnabled = true;
+          MaxAuthenticationFailCount = 0;
         };
       };
     };

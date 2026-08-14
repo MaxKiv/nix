@@ -42,6 +42,7 @@ in {
 
   services.nginx.virtualHosts.${config.services.nextcloud.hostName} = {
     forceSSL = true;
+    default = false;
     # enableACME = true;
     useACMEHost = fqdn;
   };

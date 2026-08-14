@@ -36,6 +36,8 @@
     linuxKernel.packages.linux_6_18.turbostat
     powertop
     nload
+    lm_sensors
+    glances
   ];
 
   # A homelab device should be a tailscale server

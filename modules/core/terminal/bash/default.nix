@@ -35,6 +35,8 @@
         "...." = "cd ../../../";
         "....." = "cd ../../../../";
 
+        cl = "clear";
+
         # ls
         ls = "${pkgs.eza}/bin/eza -g";
         ll = "${pkgs.eza}/bin/eza -lga";

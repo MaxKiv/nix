@@ -54,6 +54,7 @@ in {
   # };
 
   services.nginx.virtualHosts.${config.services.onlyoffice.hostname} = {
+    default = false;
     enableACME = true;
     forceSSL = true;
   };

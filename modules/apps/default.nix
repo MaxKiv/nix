@@ -29,5 +29,6 @@
     krita
     kdePackages.kleopatra
     tor-browser
+    monero-gui
   ];
 }
