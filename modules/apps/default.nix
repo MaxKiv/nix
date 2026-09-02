@@ -23,6 +23,7 @@
     ./spicetify
     # ./ventoy
     ./vlc
+    ./appimage
   ];
 
   environment.systemPackages = with pkgs; [

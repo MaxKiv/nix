@@ -550,7 +550,7 @@ with lib; {
           # configPath = "${config.xdg.configHome}/mozilla/firefox";
 
           package =
-            if pkgs.stdenv.isLinux
+            if pkgs.stdenv.hostPlatform.isLinux
             then pkgs.firefox
             else pkgs.firefox-bin;
 

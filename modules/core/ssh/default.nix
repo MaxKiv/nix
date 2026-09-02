@@ -49,7 +49,8 @@
       # services.ssh-agent.enable = true;
       programs.ssh = {
         enable = true;
-        matchBlocks = let
+        enableDefaultConfig = false;
+        settings = let
           myMachineSettings = {
             user = "max";
             port = 22;

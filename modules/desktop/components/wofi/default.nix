@@ -21,6 +21,9 @@
       "wofi/config" = {
         source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/git/nix/dotfiles/.config/wofi/config";
       };
+      "wofi/diacritics.txt" = {
+        source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/git/nix/dotfiles/.config/wofi/diacritics.txt";
+      };
     };
   };
 }
