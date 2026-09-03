@@ -9,6 +9,7 @@
   imports = [
     ./tailscale
     ./avahi
+    ./vpn
   ];
 
   config = {

@@ -26,5 +26,4 @@ in {
       RequiresMountsFor = "/var/lib/sops-nix";
     };
   };
-
 }

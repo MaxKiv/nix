@@ -3,6 +3,7 @@
   config,
   pkgs,
   sopsFile,
+  lib,
   ...
 }: let
   sopsFile = self + "/secrets/protonvpn.conf.enc";
@@ -12,12 +13,12 @@ in {
   networking.firewall = {
     allowedUDPPorts = [51820];
     # Required for wg-quick's routing rules to work
-    checkReversePath = false;
+    checkReversePath = lib.mkForce false;
   };
 
   networking.wg-quick.interfaces.protonvpn = {
     configFile = wgSecretPath;
-    autostart = true;
+    autostart = false;
   };
 
   environment.systemPackages = with pkgs; [

@@ -25,7 +25,6 @@
     ./pinchflat
     ./samba/server.nix
     ./security
-    ./vpn
     ./zfs
   ];
 
