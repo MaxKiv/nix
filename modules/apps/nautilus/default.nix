@@ -6,7 +6,10 @@
 
   environment.systemPackages = with pkgs; [
     nautilus
+    nautilus-python
+    (callPackage ./nautilus-copy-path.nix {})
   ];
+  environment.pathsToLink = ["/share/nautilus-python"];
 
   programs.nautilus-open-any-terminal = {
     enable = true;
