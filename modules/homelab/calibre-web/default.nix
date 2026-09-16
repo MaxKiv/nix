@@ -28,11 +28,15 @@ in {
     virtualHosts = {
       "${fqdn}" = {
         default = false;
-        forceSSL = true;
+        forceSSL = false;
         useACMEHost = fqdn;
 
         locations."/" = {
           proxyPass = "http://127.0.0.1:${toString port}";
+
+          extraConfig = ''
+            client_max_body_size 1000M;
+          '';
         };
       };
     };
