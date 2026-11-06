@@ -1,9 +1,9 @@
 {
-  description = "My new project";
+  description = "Crackme reverse engineer challenges";
 
   inputs = {
-    your-nixos-flake.url = "github:maxkiv/nix";
-    nixpkgs.follows = "your-nixos-flake/nixpkgs";
+    personal-flake.url = "github:maxkiv/nix";
+    nixpkgs.follows = "personal-flake/nixpkgs";
     flake-utils.url = "github:numtide/flake-utils";
   };
 

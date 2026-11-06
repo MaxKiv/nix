@@ -25,8 +25,6 @@
     ];
   };
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=500M
-    MaxRetentionSec=7day
-  '';
+  services.journald.settings.Journal.SystemMaxUse = "500M";
+  services.journald.settings.Journal.MaxRetentionSec = "7day";
 }

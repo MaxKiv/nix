@@ -5,7 +5,8 @@
   ...
 }: {
   imports = [
-    ./docker
+    # ./docker
+    ./podman
   ];
 
   # https://wiki.nixos.org/wiki/Libvirt

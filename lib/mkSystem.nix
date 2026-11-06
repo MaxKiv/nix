@@ -66,5 +66,6 @@ in
         ../modules/dev
         ../modules/apps
         ../modules/hardware
+        ../modules/virtualisation
       ];
   }
