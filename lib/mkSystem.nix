@@ -14,6 +14,11 @@
 
     config.allowUnfree = true;
 
+    # Required for zotero, remove next time you see this
+    config.permittedInsecurePackages = [
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
+    ];
+
     overlays = [
       self.overlays.default.modifications
       self.overlays.default.additions

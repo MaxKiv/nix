@@ -19,19 +19,15 @@
       # };
 
       # hyprctl monitors all
-      profiles = {
-        undocked = {
-          outputs = [
-            {
-              criteria = "eDP-1";
-              scale = 1.0;
-              status = "enable";
-            }
-          ];
-        };
-
-        work = {
-          outputs = [
+      settings = [
+        # { include = "path/to/included/files"; }
+        {
+          output.criteria = "eDP-1";
+          output.scale = 1.0;
+        }
+        {
+          profile.name = "work";
+          profile.outputs = [
             {
               criteria = "*";
               position = "0,0";
@@ -42,10 +38,10 @@
               status = "disable";
             }
           ];
-        };
-
-        work_presentation = {
-          outputs = [
+        }
+        {
+          profile.name = "presentation";
+          profile.outputs = [
             {
               criteria = "*";
               position = "0,0";
@@ -56,18 +52,19 @@
               status = "enable";
             }
           ];
-        };
+        }
 
-        home = {
-          outputs = [
+        {
+          profile.name = "home";
+          profile.outputs = [
             {
               criteria = "Philips Consumer Electronics Company 25M2N3200W UK02314010834";
               position = "0,0";
               mode = "1920x1080@240.006Hz";
             }
           ];
-        };
-      };
+        }
+      ];
     };
   };
 }

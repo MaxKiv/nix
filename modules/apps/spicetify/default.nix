@@ -23,7 +23,7 @@
       enabledExtensions = with spicePkgs.extensions; [
         adblock
         autoVolume
-        betterGenres
+        # betterGenres ded?
         copyToClipboard
         featureShuffle
         fullAlbumDate
