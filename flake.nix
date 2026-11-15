@@ -129,6 +129,8 @@
           ./modules/homelab/nfs/client.nix
           ./modules/homelab/samba/client.nix
           ./modules/homelab/immich/machine-learning.nix
+          ./modules/homelab/ai/host.nix
+          ./modules/homelab/ai/client.nix
         ];
       };
 
