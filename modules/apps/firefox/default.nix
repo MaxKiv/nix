@@ -129,6 +129,10 @@ with lib; {
           "layout.forms.reveal-password-context-menu.enabled" = false;
           "services.sync.engine.passwords" = false;
           "general.config.obscure_value" = 0;
+
+          # LNA exists to stop public websites from probing services on your machine. Disabling it for WebSockets means sites can again attempt connections to local ports
+          # Required for Firenvim to function
+          "network.lna.websocket.enabled" = false;
         }
         // lib.optionalAttrs (config.networking.hostName == "terra") {
           # TODO use an option to inject this outside
