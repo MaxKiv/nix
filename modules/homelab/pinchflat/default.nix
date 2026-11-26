@@ -13,6 +13,7 @@
 in {
   services.pinchflat = {
     enable = true;
+    package = pkgs.pinchflat-ngx;
     port = port;
     user = "nas";
     group = "data";

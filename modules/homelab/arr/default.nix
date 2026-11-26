@@ -86,7 +86,8 @@ in {
     openFirewall = false;
     user = "nas";
     group = "data";
-    listenPort = bazarrWebUIPort;
+    settings.general.port = bazarrWebUIPort;
+
     # Note: Bazarr in NixOS 25.05 does not support custom dataDir
     # Data will be stored in /var/lib/bazarr (managed by StateDirectory)
   };

@@ -11,9 +11,9 @@ in {
 
   services.adguardhome = {
     enable = true;
-    host = "0.0.0.0";
     mutableSettings = true;
     settings = {
+      http.address = "0.0.0.0:${toString adguardPort}";
       dns.upstream_dns = [
         "9.9.9.9"
         "1.1.1.1"

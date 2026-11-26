@@ -58,9 +58,9 @@ in {
       };
 
       pruneOpts = [
-        "--keep-daily 7"
-        "--keep-weekly 4"
-        "--keep-monthly 12"
+        "--keep-daily 1"
+        "--keep-weekly 1"
+        "--keep-monthly 4"
       ];
     };
   };

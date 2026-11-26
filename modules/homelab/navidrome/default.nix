@@ -24,6 +24,7 @@ in {
       ListenBrainz = {
         Enabled = false;
       };
+      EnableSharing = true;
     };
   };
 
@@ -36,6 +37,11 @@ in {
 
   systemd.services.navidrome.serviceConfig = {
     EnvironmentFile = [config.sops.secrets.navidrome-env.path];
+
+    # allows read only access to yt downloads
+    BindReadOnlyPaths = [
+      "/data/youtube/music"
+    ];
   };
 
   services.nginx = {

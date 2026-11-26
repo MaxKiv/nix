@@ -64,7 +64,6 @@ in {
     settings = {
       server = {
         ROOT_URL = "https://${fqdn}/";
-        DOMAIN = fqdn;
         HTTP_ADDR = "127.0.0.1";
         HTTP_PORT = privatePort;
       };

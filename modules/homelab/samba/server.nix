@@ -94,10 +94,12 @@ in {
 
   # Avahi for service discovery (already enabled in your config)
   services.avahi = {
-    publish = {
-      enable = true;
-      userServices = true;
+    enable = true;
+    settings.publish = {
+      "disable-publishing" = false;
+      publish-addresses = true;
     };
+
     nssmdns4 = true;
     openFirewall = true;
 

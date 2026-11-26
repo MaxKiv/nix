@@ -103,11 +103,11 @@
 
     templates = {
       service = {
-        hourly = 24; # keep 24 hourly snapshots
+        hourly = 12; # keep 24 hourly snapshots
         daily = 7; # keep 7 daily snapshots
         weekly = 4; # keep 4 weekly snapshots
-        monthly = 3; # keep 3 monthly snapshots
-        yearly = 2;
+        monthly = 1; # keep 3 monthly snapshots
+        yearly = 1;
         autosnap = true;
         autoprune = true;
       };
@@ -117,7 +117,7 @@
         daily = 7;
         weekly = 4;
         monthly = 12;
-        yearly = 2;
+        yearly = 1;
         autosnap = true;
         autoprune = true;
       };

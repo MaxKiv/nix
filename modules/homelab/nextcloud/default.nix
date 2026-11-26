@@ -24,7 +24,7 @@ in {
 
     config = {
       dbtype = "pgsql";
-      adminpassFile = config.sops.secrets."nextcloud/admin".path;
+      # adminpassFile = config.sops.secrets."nextcloud/admin".path;
     };
 
     configureRedis = true;
@@ -33,7 +33,7 @@ in {
       default_phone_region = "NL";
     };
 
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud35;
     extraAppsEnable = true;
     extraApps = {
       inherit (config.services.nextcloud.package.packages.apps) contacts calendar tasks; #onlyoffice;
